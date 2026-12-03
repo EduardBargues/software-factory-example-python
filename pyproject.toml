@@ -89,8 +89,10 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 precision = 2
-# Global floor: the ratchet. Raise it UP only — never lower without a reviewed
-# reason. Starts at 0 while src/ is a scaffold; raise as the factory builds real
-# code. The un-gameable half is the diff-cover hook (100% coverage on changed
-# lines); this fail_under catches coverage regressions in *untouched* code.
+# Overall-coverage baseline (the "coverage of main" number), ratcheted UP only —
+# never lowered without a reviewed reason. Starts at 0 while src/ is a scaffold (a
+# 100% baseline on one line would force 100% on the first real code); raise it to
+# the measured overall once the factory builds real code. Its companion is the
+# diff-cover hook, which requires 90% coverage of the lines each PR changes; this
+# floor additionally catches coverage regressions in *untouched* code.
 fail_under = 0
