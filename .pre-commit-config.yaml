@@ -8,6 +8,8 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
+      - id: check-toml
+      - id: check-json
       - id: check-added-large-files
       - id: check-merge-conflict
       - id: detect-private-key
@@ -71,6 +73,15 @@ repos:
         entry: uv run pytest
         language: system
         types: [python]
+        pass_filenames: false
+        always_run: true
+      # Patch-coverage ratchet: every changed executable line must be covered.
+      # Reads coverage.xml (written by the pytest hook) and diffs against origin/main;
+      # CI checks out full history (fetch-depth: 0) so the base ref is present.
+      - id: diff-cover
+        name: diff-cover (100% patch coverage vs origin/main)
+        entry: uv run diff-cover coverage.xml --compare-branch=origin/main --fail-under=100
+        language: system
         pass_filenames: false
         always_run: true
       - id: pip-audit
