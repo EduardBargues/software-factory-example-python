@@ -1,5 +1,8 @@
 # software-factory-example-python
 
+> [!IMPORTANT]
+> **This repository is retired and will be archived.** The software factory's Python example is now [`software-factory-example-grill-bot`](https://github.com/EduardBargues/software-factory-example-grill-bot), a Python app built by the factory. Shared factory machinery (skills, reusable workflows, Shared checks and per-stack templates) lives in the hub, [`software-factory-example-home-repo`](https://github.com/EduardBargues/software-factory-example-home-repo). The content below is kept for history.
+
 **A GitHub-native AI software factory.** Open an issue; get back a reviewed, merge-ready pull request — with no human writing the code, and humans holding only the gates that matter.
 
 This repo is a working reference implementation: a label-triggered agent pipeline (powered by Claude Code) that turns tickets into merged, deployable changes, carrying real brakes from the first commit. It is deliberately small enough to read end-to-end and adapt to your own project.
